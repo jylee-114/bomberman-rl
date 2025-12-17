@@ -1,0 +1,9 @@
+dqn 모델이고
+
+학습 알고리즘 (Training Algorithm)train.py에 구현된 로직은 Standard DQN입니다.
+Q-Learning: $Q(s, a)$ 값을 근사하여, 어떤 상태 $s$에서 행동 $a$를 했을 때 얻을 수 있는 미래 보상의 총합을 예측합니다.
+Experience Replay: self.transitions (Deque)에 게임 플레이 경험 (상태, 행동, 다음상태, 보상)을 저장해두고, 랜덤하게 꺼내서 학습합니다. 
+(데이터 간의 상관관계를 끊어 학습을 안정적으로 만듦)
+
+Target Network: 학습의 안정성을 위해 벨만 방정식의 타겟값($R + \gamma \max Q'$)을 계산할 때 쓰이는 네트워크입니다. 
+(코드에서는 간단하게 self.model 하나로 처리했지만, 심화 과정에서는 target_model을 따로 둡니다.)
